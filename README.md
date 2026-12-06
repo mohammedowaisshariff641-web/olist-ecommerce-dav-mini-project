@@ -62,6 +62,7 @@ docker compose up --build
 - src/: data loading, preprocessing, analytics, ML and pipeline
 - dashboard/: interactive Streamlit application
 - notebooks/: DAV exploration notebook
+- reports/generate_report.py: creates a university-style DOCX report from computed outputs
 - reports/: report outline and generated analysis outputs
 - docs/: methodology and project guide
 - tests/: automated tests
