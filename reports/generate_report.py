@@ -1,6 +1,10 @@
 """Create a university-style DOCX report using actual pipeline outputs."""
 import json
+import sys
 from pathlib import Path
+ROOT_PATH = Path(__file__).resolve().parents[1]
+if str(ROOT_PATH) not in sys.path:
+    sys.path.insert(0, str(ROOT_PATH))
 from docx import Document
 from docx.shared import Inches, Pt
 from docx.enum.text import WD_ALIGN_PARAGRAPH
