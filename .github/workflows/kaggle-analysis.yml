@@ -1,0 +1,42 @@
+name: Kaggle analysis and report
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "src/**"
+      - "reports/**"
+      - "requirements.txt"
+      - ".github/workflows/kaggle-analysis.yml"
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Download original Kaggle dataset
+        env:
+          KAGGLE_USERNAME: \${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: \${{ secrets.KAGGLE_KEY }}
+        run: |
+          test -n "$KAGGLE_USERNAME" || (echo "Missing repository secret KAGGLE_USERNAME" && exit 1)
+          test -n "$KAGGLE_KEY" || (echo "Missing repository secret KAGGLE_KEY" && exit 1)
+          bash scripts/fetch_kaggle_data.sh
+      - name: Run analytics pipeline
+        run: python -m src.pipeline
+      - name: Generate university report
+        run: python reports/generate_report.py
+      - name: Upload analysis and report artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: olist-dav-analysis-and-report
+          path: |
+            reports/generated/
+            reports/Olist_DAV_Mini_Project_Report.docx
+            data/processed/
+          retention-days: 30
