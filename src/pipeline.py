@@ -10,7 +10,7 @@ from src.analytics import (
     kpi_summary, monthly_trend, category_performance, state_performance,
     correlation_matrix, delivery_review_test, descriptive_summary,
 )
-from src.models import segment_customers, predict_delivery_time
+from src.models import segment_customers, predict_delivery_time, predict_late_delivery
 from src.visualizations import generate_figures
 
 def main():
@@ -42,6 +42,12 @@ def main():
 
     review_test = delivery_review_test(orders)
     try:
+        classification = predict_late_delivery(orders)
+        classification.pop("model", None)
+        classification.pop("feature_names", None)
+    except ValueError as exc:
+        classification = {"not_run_reason": str(exc)}
+    try:
         regression = predict_delivery_time(orders)
         regression.pop("model", None)
         regression.pop("feature_names", None)
@@ -57,6 +63,7 @@ def main():
         "kmeans_silhouette": silhouette,
         "delivery_review_welch_test": review_test,
         "delivery_time_regression": regression,
+        "late_delivery_classification": classification,
         "interpretation_note": "Statistical association is not proof of causation.",
     }
     (REPORT_DIR / "analysis_summary.json").write_text(
