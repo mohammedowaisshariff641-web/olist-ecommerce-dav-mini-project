@@ -179,7 +179,8 @@ def main():
     add_metric_table(doc, {
         "RFM customer count": summary.get("customer_rfm_count"),
         "K-Means silhouette coefficient": summary.get("kmeans_silhouette"),
-        **summary.get("delivery_time_regression", {})
+        **summary.get("delivery_time_regression", {}),
+        **summary.get("late_delivery_classification", {})
     })
     segment_path = REPORT_DIR / "figures" / "customer_segments.png"
     if segment_path.exists():
