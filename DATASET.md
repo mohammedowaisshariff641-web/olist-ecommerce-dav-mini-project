@@ -27,3 +27,11 @@ Raw data is excluded from Git by default. Put the original Kaggle files in \`dat
 
 ## Source citation
 Olist. *Brazilian E-Commerce Public Dataset by Olist*. Kaggle. https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce. Accessed 6 December 2026.
+
+
+## Optional: run the analysis in GitHub Actions
+The repository includes a manual workflow at Actions → Kaggle analysis and report. To run it without downloading the data onto your Mac, add two repository Actions secrets under Settings → Secrets and variables → Actions:
+- KAGGLE_USERNAME
+- KAGGLE_KEY
+
+Create these values from your own Kaggle account API settings. Do not paste them into issues, source files, README files or chat. Then open the Actions tab, select “Kaggle analysis and report”, and choose “Run workflow”. The workflow downloads from the official Kaggle dataset endpoint, runs the pipeline, generates the DOCX report and publishes the outputs as a 30-day workflow artifact. The raw source files are not committed into Git.
