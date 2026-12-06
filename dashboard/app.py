@@ -8,7 +8,7 @@ import streamlit as st
 from src.data_loader import load_tables, DatasetError
 from src.preprocessing import build_order_features, customer_rfm
 from src.analytics import kpi_summary, monthly_trend, category_performance, correlation_matrix
-from src.models import segment_customers
+from src.models import segment_customers, predict_delivery_time, predict_late_delivery
 
 st.set_page_config(page_title="Olist E-Commerce Intelligence", page_icon="🛍️", layout="wide")
 st.title("Olist E-Commerce Intelligence")
@@ -116,6 +116,30 @@ with delivery_tab:
         late["delivery_group"] = late["is_late"].map({True: "Late", False: "On time"})
         st.plotly_chart(px.bar(late, x="delivery_group", y="average_review",
                                title="Average review by delivery status"), use_container_width=True)
+    st.subheader("Machine-learning evaluation (Module 4)")
+    if st.button("Evaluate delivery prediction models"):
+        with st.spinner("Training and validating models…"):
+            try:
+                clf = predict_late_delivery(filtered)
+                st.markdown("**Late-delivery classification**")
+                c1, c2, c3, c4 = st.columns(4)
+                c1.metric("Accuracy", f'{clf["accuracy"]:.3f}')
+                c2.metric("Precision", f'{clf["precision_late"]:.3f}')
+                c3.metric("Recall", f'{clf["recall_late"]:.3f}')
+                c4.metric("F1-score", f'{clf["f1_late"]:.3f}')
+                st.write("Confusion matrix (actual rows × predicted columns):")
+                st.dataframe(pd.DataFrame(clf["confusion_matrix"], index=["On time", "Late"], columns=["Predicted on time", "Predicted late"]))
+            except ValueError as exc:
+                st.warning(str(exc))
+            try:
+                reg = predict_delivery_time(filtered)
+                st.markdown("**Delivery-duration regression**")
+                r1, r2, r3 = st.columns(3)
+                r1.metric("MAE (days)", f'{reg["mae_days"]:.2f}')
+                r2.metric("RMSE (days)", f'{reg["rmse_days"]:.2f}')
+                r3.metric("R²", f'{reg["r2"]:.3f}')
+            except ValueError as exc:
+                st.warning(str(exc))
 
 with quality_tab:
     quality = [{"table": name, "rows": len(frame), "columns": len(frame.columns),
