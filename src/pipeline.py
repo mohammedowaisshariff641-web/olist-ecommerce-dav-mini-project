@@ -11,6 +11,7 @@ from src.analytics import (
     correlation_matrix, delivery_review_test, descriptive_summary,
 )
 from src.models import segment_customers, predict_delivery_time
+from src.visualizations import generate_figures
 
 def main():
     ensure_output_dirs()
@@ -19,7 +20,6 @@ def main():
     rfm = customer_rfm(orders)
     segments, _, silhouette = segment_customers(rfm)
 
-    # Preserve diagnostic outputs for each source table.
     quality = {}
     for name, frame in tables.items():
         missingness_report(frame).to_csv(REPORT_DIR / f"{name}_missingness.csv")
@@ -38,6 +38,7 @@ def main():
     rfm.to_csv(PROCESSED_DIR / "customer_rfm.csv", index=False)
     segments.to_csv(PROCESSED_DIR / "customer_segments.csv", index=False)
     orders.to_parquet(PROCESSED_DIR / "order_features.parquet", index=False)
+    generate_figures(tables, orders, segments, REPORT_DIR / "figures")
 
     review_test = delivery_review_test(orders)
     try:
