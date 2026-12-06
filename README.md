@@ -28,6 +28,12 @@ Raw Kaggle data is excluded from Git by default. Download it directly from Kaggl
 - Module 3: missing values, duplicates, inconsistencies, imputation decisions, IQR/Z-score, merging/joining/grouping/pivoting, transformations, encoding, feature selection and PCA concepts.
 - Module 4: predictive analytics, regression/classification concepts, K-Means/hierarchical clustering, train/test split, cross-validation, overfitting/underfitting and model evaluation.
 
+## Online execution (required)
+
+**Primary environment: Kaggle Notebooks.** Open `notebooks/01_olist_dav_analysis.ipynb` in Kaggle, attach the original Olist dataset through **Add Input**, enable Internet for the notebook if prompted (the notebook clones this repository to access supporting modules), and run the cells from top to bottom. The notebook copies the attached CSV files into the project data folder and runs the analysis online. See [ONLINE_EXECUTION.md](ONLINE_EXECUTION.md) for the walkthrough.
+
+**Online dashboard:** The Streamlit dashboard is a separate presentation interface. It can be deployed through Streamlit Community Cloud from this GitHub repository after the Kaggle data-access configuration is completed. The notebook remains the primary DAV code and analysis deliverable.
+
 ## Quick start (Mac/Linux)
 \`\`\`bash
 python3 -m venv .venv
