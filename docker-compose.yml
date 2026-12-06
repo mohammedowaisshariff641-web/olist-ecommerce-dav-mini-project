@@ -1,0 +1,9 @@
+services:
+  dashboard:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      OLIST_DATA_DIR: /app/data/raw
+    volumes:
+      - ./data/raw:/app/data/raw:ro
