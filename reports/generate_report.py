@@ -172,9 +172,10 @@ def main():
     doc.add_paragraph(
         "RFM features represent customer recency, purchase frequency and monetary value. Log-transformed "
         "features are standardized before K-Means clustering. A Random Forest regression baseline estimates "
-        "delivery duration using variables available at purchase time. Actual delivery timestamps are excluded "
-        "from predictors to reduce target leakage. Performance is assessed with a held-out test set and "
-        "cross-validation."
+        "delivery duration, while a Random Forest classifier predicts late versus on-time delivery. Both use "
+        "purchase-time features only to reduce target leakage. Regression is evaluated using MAE, RMSE and "
+        "R-squared; classification uses accuracy, precision, recall, F1-score and a confusion matrix. "
+        "Cross-validation is also used to assess consistency."
     )
     add_metric_table(doc, {
         "RFM customer count": summary.get("customer_rfm_count"),
