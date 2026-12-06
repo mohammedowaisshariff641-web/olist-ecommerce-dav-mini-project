@@ -1,12 +1,6 @@
 name: Kaggle analysis and report
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - "src/**"
-      - "reports/**"
-      - "requirements.txt"
-      - ".github/workflows/kaggle-analysis.yml"
 jobs:
   analyse:
     runs-on: ubuntu-latest
