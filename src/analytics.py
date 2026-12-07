@@ -65,9 +65,12 @@ def correlation_matrix(orders: pd.DataFrame) -> pd.DataFrame:
 
 def delivery_review_test(orders: pd.DataFrame) -> dict:
     """Welch t-test: mean review score for late vs on-time delivered orders."""
-    data = orders[orders["is_delivered"] & orders["is_late"].notna()]
-    on_time = data.loc[~data["is_late"], "review_score"].dropna()
-    late = data.loc[data["is_late"], "review_score"].dropna()
+    data = orders.loc[orders["is_delivered"] & orders["is_late"].notna()].copy()
+    # is_late is nullable after feature engineering; convert only the filtered
+    # non-null values to bool before applying boolean masks (pandas 3 safe).
+    late_mask = data["is_late"].astype(bool)
+    on_time = data.loc[~late_mask, "review_score"].dropna()
+    late = data.loc[late_mask, "review_score"].dropna()
     if len(on_time) < 2 or len(late) < 2:
         return {"n_on_time": len(on_time), "n_late": len(late),
                 "t_statistic": np.nan, "p_value": np.nan}
