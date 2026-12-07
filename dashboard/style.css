@@ -1,0 +1,22 @@
+/* Olist DAV — presentation layer */
+:root { color-scheme: light; }
+[data-testid="stAppViewContainer"] { background: #f5f7fb; }
+[data-testid="stHeader"] { background: rgba(245,247,251,.88); }
+[data-testid="stSidebar"] { background: #111827; }
+[data-testid="stSidebar"] * { color: #e5e7eb !important; }
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { color: #9ca3af !important; }
+.block-container { max-width: 1440px; padding-top: 2.2rem; padding-bottom: 3rem; }
+h1 { color: #111827; font-weight: 800; letter-spacing: -.04em; }
+h2, h3 { color: #172033; font-weight: 700; letter-spacing: -.02em; }
+[data-testid="stMetric"] { background: white; border: 1px solid #e7ebf2; padding: 18px 20px; border-radius: 16px; box-shadow: 0 4px 16px rgba(15,23,42,.04); }
+[data-testid="stMetricLabel"] { color: #64748b; font-size: .82rem; font-weight: 600; }
+[data-testid="stMetricValue"] { color: #111827; font-weight: 800; }
+[data-testid="stTabs"] [data-baseweb="tab-list"] { gap: 8px; border-bottom: 1px solid #e5eaf2; }
+[data-testid="stTabs"] button[role="tab"] { border-radius: 10px 10px 0 0; padding: 12px 16px; font-weight: 650; }
+[data-testid="stPlotlyChart"], [data-testid="stDataFrame"], [data-testid="stTable"] { background: white; border: 1px solid #e7ebf2; border-radius: 14px; padding: 8px; }
+.stButton > button, .stLinkButton > a { border-radius: 10px; font-weight: 700; min-height: 2.7rem; }
+div[data-testid="stAlert"] { border-radius: 12px; }
+.olist-eyebrow { color: #64748b; text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; font-weight: 800; margin-bottom: .35rem; }
+.olist-hero { background: linear-gradient(120deg,#101c35,#1d3b67 65%,#2563a6); color: white; padding: 28px 32px; border-radius: 20px; margin: .6rem 0 1.4rem; box-shadow: 0 12px 32px rgba(15,35,70,.14); }
+.olist-hero h1 { color: white !important; margin: 0; }
+.olist-hero p { color: #dbeafe; margin: .5rem 0 0; font-size: 1rem; }

@@ -10,9 +10,18 @@ from src.preprocessing import build_order_features, customer_rfm
 from src.analytics import kpi_summary, monthly_trend, category_performance, correlation_matrix
 from src.models import segment_customers, predict_delivery_time, predict_late_delivery
 
-st.set_page_config(page_title="Olist E-Commerce Intelligence", page_icon="🛍️", layout="wide")
-st.title("Olist E-Commerce Intelligence")
-st.caption("DAV mini-project | Sales • Customers • Products • Delivery • Satisfaction")
+st.set_page_config(page_title="Olist | E-Commerce Intelligence", page_icon="🛍️", layout="wide")
+# Consistent visual system for the project presentation.
+_css = Path(__file__).with_name("style.css")
+if _css.exists():
+    st.markdown(f"<style>{_css.read_text()}</style>", unsafe_allow_html=True)
+st.markdown("""
+<div class="olist-hero">
+  <div class="olist-eyebrow">DAV mini-project · Brazilian E-Commerce</div>
+  <h1>Olist E-Commerce Intelligence</h1>
+  <p>Explore sales performance, customer behaviour, product demand and delivery experience in one place.</p>
+</div>
+""", unsafe_allow_html=True)
 
 @st.cache_data(show_spinner="Loading and preparing Kaggle data…")
 def prepare_data():
